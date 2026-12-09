@@ -4,6 +4,11 @@ Machine Learning Paradigms Interactive Platform
 
 一个用于机器学习课程结课展示的全栈项目：把监督学习、无监督学习和强化学习三类基础模型部署到 Vue 3 前端与 FastAPI 后端，支持现场调参、真实训练和结果可视化。
 
+> 仓库地址：<https://github.com/cwl029768/machine-learning-paradigms-platform>
+>
+> **注意：GitHub 页面只展示源码、文档和截图，不会自动运行项目。**  
+> 要在浏览器里操作三个模型，必须按下面的“环境要求”和“快速启动”在本地启动前后端；当前项目没有配置在线 Demo。
+
 ## 三种范式
 
 | 范式 | 模型 | 任务 | 交互 |
@@ -29,6 +34,25 @@ Machine Learning Paradigms Interactive Platform
 - 前端：Vue 3、Vite、Element Plus、ECharts、Axios
 - 后端：Python 3.12、FastAPI、scikit-learn、NumPy、Pandas
 - 运行环境：普通 CPU，无需 GPU
+
+## 环境要求
+
+| 要求 | 说明 |
+|---|---|
+| 操作系统 | Windows 10/11 x64 可直接使用 `.cmd` 脚本；macOS/Linux 需要手动命令 |
+| Python | Python 3.12 x64，且 Windows 下能使用 `py -3.12` |
+| Node.js | Node.js 18+，推荐 Node.js 20 LTS 和 npm |
+| 浏览器 | Chrome、Edge、Firefox 等现代浏览器 |
+| 网络 | 第一次安装 Python/npm 依赖需要联网；安装完成后运行模型不需要联网 |
+| 端口 | 后端 `8000`、前端 `5173` 没有被占用 |
+
+检查环境：
+
+```powershell
+py -3.12 --version
+node --version
+npm --version
+```
 
 ## 项目结构
 
@@ -57,7 +81,16 @@ Machine Learning Paradigms Interactive Platform
 
 ## 快速启动
 
-### 1. 安装后端
+### 0. 获取代码
+
+```powershell
+git clone https://github.com/cwl029768/machine-learning-paradigms-platform.git
+cd machine-learning-paradigms-platform
+```
+
+也可以在 GitHub 页面点击 **Code → Download ZIP**，解压后进入项目根目录。
+
+### 1. 安装后端（Windows，第一次）
 
 在项目根目录执行：
 
@@ -71,13 +104,19 @@ Machine Learning Paradigms Interactive Platform
 .\scripts\setup-backend.cmd -IndexUrl http://mirrors.aliyun.com/pypi/simple/
 ```
 
-### 2. 安装前端
+### 2. 安装前端（Windows，第一次）
 
 ```powershell
 .\scripts\setup-frontend.cmd
 ```
 
-### 3. 启动前后端
+如果 npm 下载很慢，可以使用镜像：
+
+```powershell
+.\scripts\setup-frontend.cmd -Registry https://registry.npmmirror.com
+```
+
+### 3. 启动前后端（Windows）
 
 最简单的方式：
 
@@ -92,13 +131,40 @@ Machine Learning Paradigms Interactive Platform
 .\scripts\start-frontend.ps1
 ```
 
-访问地址：
+### 4. 访问
 
 - 前端：<http://127.0.0.1:5173>
 - Swagger：<http://127.0.0.1:8000/docs>
 - 健康检查：<http://127.0.0.1:8000/api/health>
 
 Vite 会把 `/api` 代理到 `http://127.0.0.1:8000`，开发环境不需要手动改 API 地址。
+
+> 不要直接双击 `frontend/index.html`。页面需要通过 Vite 启动，并且需要后端提供 API。
+
+## macOS / Linux 手动启动
+
+`.cmd` / `.ps1` 脚本是 Windows 专用的。macOS/Linux 请在两个终端手动执行：
+
+```bash
+# 终端 1：后端
+cd backend
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+```bash
+# 终端 2：前端
+cd frontend
+npm install
+npm run dev
+```
+
+如果系统里的 Python 3.12 命令不是 `python3.12`，请改成实际可用的 `python3` 或虚拟环境路径。
+
+> 以上是**本地演示部署**。仓库没有配置公网服务器、Docker 或 GitHub Pages 在线 Demo。  
+> 如果需要让别人通过公网 URL 访问，需要另行部署 FastAPI 和前端构建产物，并配置后端 CORS 与前端 `VITE_API_BASE_URL`。
 
 ## 后端接口
 
@@ -151,6 +217,34 @@ Vite 会把 `/api` 代理到 `http://127.0.0.1:8000`，开发环境不需要手�
 - 无监督学习页默认 K=3 自动聚类；手动改为 K=5 后重新运行，轮廓系数从 `0.4599` 变为 `0.3459`，散点图和中心表同步更新。
 - 强化学习页使用默认参数训练成功，32 步，路径回放、奖励曲线、成功率指标正常。
 - 前端生产构建成功：`vite build`。
+
+## 常见问题
+
+### 页面显示“API 离线”
+
+确认后端已启动，并访问：
+
+```text
+http://127.0.0.1:8000/api/health
+```
+
+如果后端未启动，先运行：
+
+```powershell
+.\scripts\start-backend.cmd
+```
+
+### `py -3.12` 找不到
+
+说明系统没有安装 Python 3.12 或没有安装 Python Launcher。请安装 Python 3.12 x64，并确认命令行可执行 `py -3.12 --version`。也可以按“macOS / Linux 手动启动”的方式改用实际 Python 路径。
+
+### 8000 或 5173 端口被占用
+
+先关闭占用端口的进程，再启动项目。前端配置了 `strictPort: true`，不会自动换端口。
+
+### 依赖安装失败
+
+第一次安装需要访问 PyPI 和 npm registry。可以按“快速启动”中的镜像参数重试。
 
 ## 测试
 
