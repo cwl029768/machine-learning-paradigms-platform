@@ -1,0 +1,32 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "predicted_class": 0,
+    "predicted_label": "setosa",
+    "confidence": 0.9687082190616995,
+    "probabilities": [
+      {
+        "class_id": 0,
+        "label": "setosa",
+        "probability": 0.9687082190616995
+      },
+      {
+        "class_id": 1,
+        "label": "versicolor",
+        "probability": 0.03129112891294058
+      },
+      {
+        "class_id": 2,
+        "label": "virginica",
+        "probability": 6.520253599600249e-07
+      }
+    ],
+    "input": {
+      "sepal_length": 4.4,
+      "sepal_width": 2.9,
+      "petal_length": 1.4,
+      "petal_width": 0.2
+    }
+  }
+}

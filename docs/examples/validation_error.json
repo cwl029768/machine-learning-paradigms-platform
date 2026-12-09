@@ -1,0 +1,13 @@
+{
+  "code": 422,
+  "message": "请求参数校验失败",
+  "data": {
+    "errors": [
+      {
+        "field": "body.sepal_length",
+        "message": "Input should be less than or equal to 30",
+        "type": "less_than_equal"
+      }
+    ]
+  }
+}

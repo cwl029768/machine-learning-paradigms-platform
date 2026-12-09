@@ -1,0 +1,62 @@
+:root {
+  color-scheme: light;
+
+  --bg: #f4f7fb;
+  --bg-soft: #eef3fa;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --surface-dark: #0b1220;
+  --ink: #0f172a;
+  --ink-soft: #334155;
+  --muted: #64748b;
+  --muted-light: #94a3b8;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --cyan: #0891b2;
+  --cyan-soft: #ecfeff;
+  --violet: #7c3aed;
+  --violet-soft: #f5f3ff;
+  --success: #059669;
+  --success-soft: #ecfdf5;
+  --warning: #d97706;
+  --warning-soft: #fffbeb;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --navy: #0b1220;
+  --navy-soft: #111c31;
+  --navy-line: rgba(148, 163, 184, 0.18);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 18px 45px rgba(15, 23, 42, 0.08);
+  --shadow-glow: 0 0 0 1px rgba(37, 99, 235, 0.08), 0 16px 36px rgba(37, 99, 235, 0.12);
+
+  --font-sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #5b82ee;
+  --el-color-primary-light-5: #8aa6f4;
+  --el-color-primary-light-7: #b8c9f8;
+  --el-color-primary-light-8: #d2ddfb;
+  --el-color-primary-light-9: #eaf0fe;
+  --el-color-primary-dark-2: #1d4ed8;
+  --el-color-success: #059669;
+  --el-color-warning: #d97706;
+  --el-color-danger: #dc2626;
+  --el-font-family: var(--font-sans);
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+  --el-text-color-primary: #0f172a;
+  --el-text-color-regular: #334155;
+  --el-border-color: #e2e8f0;
+  --el-fill-color-blank: #ffffff;
+}

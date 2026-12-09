@@ -1,0 +1,10 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "status": "ok",
+    "service": "ml-paradigms-api",
+    "version": "1.0.0",
+    "supervised_model_ready": true
+  }
+}

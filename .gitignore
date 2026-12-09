@@ -1,0 +1,29 @@
+# Python
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.npm-cache/
+frontend/.tmp/
+*.local
+
+# Environment and logs
+.env
+.env.*
+!.env.example
+*.log
+
+# Harness / temp / release / OS / editor
+.chatecnu-work/
+.tmp/
+release/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

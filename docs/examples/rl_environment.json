@@ -1,0 +1,148 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "width": 10,
+    "height": 10,
+    "start": [
+      0,
+      0
+    ],
+    "goal": [
+      9,
+      9
+    ],
+    "obstacles": [
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        5,
+        9
+      ]
+    ],
+    "actions": [
+      {
+        "id": 0,
+        "name": "up",
+        "delta": [
+          -1,
+          0
+        ]
+      },
+      {
+        "id": 1,
+        "name": "right",
+        "delta": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": 2,
+        "name": "down",
+        "delta": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": 3,
+        "name": "left",
+        "delta": [
+          0,
+          -1
+        ]
+      }
+    ],
+    "rewards": {
+      "step": -1.0,
+      "wall": -5.0,
+      "goal": 100.0
+    },
+    "max_steps_per_episode": 200,
+    "shortest_path_length": 32,
+    "reachable": true,
+    "default_params": {
+      "episodes": 1500,
+      "alpha": 0.1,
+      "gamma": 0.95,
+      "epsilon": 0.2
+    },
+    "param_limits": {
+      "episodes": [
+        100,
+        3000
+      ],
+      "alpha": [
+        0.01,
+        1.0
+      ],
+      "gamma": [
+        0.5,
+        0.999
+      ],
+      "epsilon": [
+        0.0,
+        1.0
+      ]
+    }
+  }
+}

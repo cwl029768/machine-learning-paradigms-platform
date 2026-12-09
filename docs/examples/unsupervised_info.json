@@ -1,0 +1,32 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "dataset": {
+      "name": "Iris",
+      "n_samples": 150,
+      "n_features": 4,
+      "feature_names": [
+        "sepal_length",
+        "sepal_width",
+        "petal_length",
+        "petal_width"
+      ],
+      "feature_labels": [
+        "花萼长度 (cm)",
+        "花萼宽度 (cm)",
+        "花瓣长度 (cm)",
+        "花瓣宽度 (cm)"
+      ]
+    },
+    "algorithm": "KMeans",
+    "scaler": "StandardScaler",
+    "k_min": 2,
+    "k_max": 8,
+    "default_k": 3,
+    "n_init": 10,
+    "random_state": 42,
+    "pca_components": 2,
+    "uses_true_labels": false
+  }
+}
